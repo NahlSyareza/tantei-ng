@@ -1,0 +1,29 @@
+export interface JWTSchema {
+	exp: number;
+	iat: number;
+	iss: string;
+	name: string;
+	sub: string;
+}
+
+export interface StudywordSchema {
+	kanji: string;
+	furigana: string;
+	latin: string;
+	english: string;
+}
+
+export interface StudysetSchema {
+	_id: string;
+	owner: string;
+	name: string;
+	items: StudywordSchema[];
+}
+
+export interface TrackerSchema {
+	_id: string;
+	owner: string;
+	remaining_sets: string[];
+	last_time: string | null;
+	refresh_type: string;
+}

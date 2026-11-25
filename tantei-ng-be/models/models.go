@@ -9,8 +9,16 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo"
 )
 
+type JWTSchema struct {
+	Exp  int    `json:"exp"`
+	Iat  int    `json:"iat"`
+	Iss  string `json:"iss"`
+	Name string `json:"name"`
+	Sub  string `json:"sub"`
+}
+
 type StudywordSchema struct {
-	Kanji string `bson:"kanji" json:"kanji"`
+	Kanji    string `bson:"kanji" json:"kanji"`
 	Furigana string `bson:"furigana" json:"furigana"`
 	Latin    string `bson:"latin" json:"latin"`
 	English  string `bson:"english" json:"english"`
@@ -36,6 +44,11 @@ const (
 	Daily  TrackerRefreshType = "Daily"
 	Weekly TrackerRefreshType = "Weekly"
 )
+
+type TrackedSets struct {
+	Id   bson.ObjectID `bson:"_id,omitempty" json:"_id,omitempty"`
+	Name string        `bson:"name,omitempty" json:"name,omitempty"`
+}
 
 type TrackerSchema struct {
 	Id            bson.ObjectID      `bson:"_id,omitempty" json:"_id,omitempty"`

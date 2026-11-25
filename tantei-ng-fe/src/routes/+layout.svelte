@@ -32,14 +32,14 @@
 				<p class="font-noto-sans text-white">Register</p>
 			</a>
 			<a
-				href={resolve('/sign-in')}
+				href={resolve('/login')}
 				class="mx-4 my-auto flex h-14 cursor-pointer items-center justify-center rounded-4xl bg-[#8a2e32] px-4"
-				><p class="font-noto-sans text-white">Sign In</p>
+				><p class="font-noto-sans text-white">Login</p>
 			</a>
 		</div>
 	</div>
 
-	<div class="relative flex flex-1 flex-col">
+	<div class="flex flex-1 flex-col">
 		{@render children()}
 	</div>
 

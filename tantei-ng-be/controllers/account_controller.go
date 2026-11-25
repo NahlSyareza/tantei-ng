@@ -100,6 +100,22 @@ func LoginAccount(c *gin.Context) {
 	})
 }
 
+func VerifyAccount(c *gin.Context) {
+	claims, exists := c.Get("claims")
+
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{
+			"message": "Token doesn't exist",
+			"payload": claims.(jwt.MapClaims),
+		})
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": "Verified JWT Token",
+		"payload": claims.(jwt.MapClaims),
+	})
+}
+
 // Integrated into the login func already
 // func OwnedSetsByAccount(c* gin.Context){
 func OwnedSetsAccount(oid_par string) {

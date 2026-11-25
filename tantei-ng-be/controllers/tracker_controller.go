@@ -102,6 +102,38 @@ func RefreshCheckTracker(c *gin.Context) {
 	})
 }
 
+func GetTracker(c *gin.Context) {
+	rawClaims, exists := c.Get("claims")
+
+	if !exists {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"msg": "Server missing required values!",
+		})
+		return
+	}
+
+	claims := rawClaims.(jwt.MapClaims)
+
+	owner, err := bson.ObjectIDFromHex(claims["sub"].(string))
+
+	if err != nil {
+		panic(err)
+	}
+
+	collection := models.TrackerCollection()
+
+	filter := bson.M{"owner": owner}
+
+	var result models.TrackerSchema
+
+	err = collection.FindOne(context.TODO(), filter).Decode(&result)
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": "Retrieved tracker for " + claims["name"].(string),
+		"payload": result,
+	})
+}
+
 type trackerHelper struct {
 	SetId   string `json:"set_id,omitempty"`
 	OwnerId string `json:"owner_id,omitempty"`

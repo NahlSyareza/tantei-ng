@@ -46,7 +46,10 @@ func GetStudysets(c *gin.Context) {
 		panic(err)
 	}
 
-	c.IndentedJSON(http.StatusOK, results)
+	c.JSON(http.StatusOK, gin.H{
+		"message": "Retrieved stuysets for " + ownerObjectId.String(),
+		"payload": results,
+	})
 }
 
 func GetStudyset(c *gin.Context) {
@@ -68,7 +71,10 @@ func GetStudyset(c *gin.Context) {
 		panic(err)
 	}
 
-	c.IndentedJSON(http.StatusOK, result)
+	c.JSON(http.StatusOK, gin.H{
+		"message": "Retrieved studyset of _id: " + setObjectId.String(),
+		"payload": result,
+	})
 }
 
 func CreateStudyset(c *gin.Context) {

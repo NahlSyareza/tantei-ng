@@ -2,11 +2,16 @@
 /* @plugin '@tailwindcss/forms'; */
 @plugin '@tailwindcss/typography';
 
-@theme{
-  --font-noto-sans: "noto sans", sans-serf;
-  --font-noto-sans-jp: "noto sans jp", sans-serif;
+@theme {
+	--font-noto-sans: 'noto sans', sans-serf;
+	--font-noto-sans-jp: 'noto sans jp', sans-serif;
 }
 
-body, html{
-  overflow-x: hidden;
+body,
+html {
+	overflow-x: hidden;
+}
+
+button {
+	cursor: pointer;
 }

@@ -9,6 +9,8 @@ import (
 func RequiresAuthRoutes(router *gin.RouterGroup) {
 	router.GET("/test_jwt", controllers.TestCtrller)
 
+	router.GET("/account/verify", controllers.VerifyAccount)
+
 	router.GET("/studysets", controllers.GetStudysets)
 	router.GET("/studyset/:studyset", controllers.GetStudyset)
 
@@ -16,6 +18,7 @@ func RequiresAuthRoutes(router *gin.RouterGroup) {
 	router.POST("/tracker/remove_item", controllers.RemoveItemTracker)
 	router.POST("/tracker/reset", controllers.ResetTracker)
 	router.POST("/tracker/refresh", controllers.RefreshCheckTracker)
+	router.GET("/tracker", controllers.GetTracker)
 
 	router.PUT("/studyset/:studyset", controllers.UpdateStudyset)
 

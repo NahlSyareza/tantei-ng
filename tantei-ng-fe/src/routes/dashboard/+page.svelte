@@ -1,14 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 
-	interface NgSet {
-		_id: string;
-		name: string;
-		createdAt: string;
-		updatedAt: string;
-	}
-
-	let { data }: { data: { res: NgSet[] } } = $props();
+	let { data } = $props();
 
 	let samplePatternRecognition = [
 		{
@@ -26,15 +19,26 @@
 	];
 </script>
 
-<div class="flex flex-1 flex-col p-6">
+<div class="flex flex-1 flex-col space-y-6 p-6">
+	<p class="text-2xl font-semibold">Recap</p>
+	<div class="flex w-1/2 bg-amber-400">
+		<div class="flex flex-1 flex-col items-end bg-red-200">
+			<p>Remaining</p>
+		</div>
+		<div class="flex flex-1 flex-col bg-blue-200">
+			<p>Remains</p>
+		</div>
+	</div>
+</div>
+<div class="flex flex-1 flex-col space-y-6 p-6">
 	<p class="text-2xl font-semibold">Reading</p>
-	<div class="mt-8 flex flex-wrap gap-5">
-		{#each data.res as { name, _id }, index (index)}
+	<div class="flex flex-wrap gap-5">
+		{#each data.payload.studyset_arr as item, index (index)}
 			<a
-				href={resolve(`/dashboard/${_id}`)}
+				href={resolve(`/dashboard/${item._id}`)}
 				class="flex h-50 w-50 items-center justify-center rounded-xl bg-[#D5CEBE]"
 			>
-				<p class="text-center text-2xl font-semibold">{name}</p>
+				<p class="text-center text-2xl font-semibold">{item.name}</p>
 			</a>
 		{/each}
 		<a
@@ -45,9 +49,9 @@
 		</a>
 	</div>
 </div>
-<div class="flex flex-1 flex-col p-6">
+<div class="flex flex-1 flex-col space-y-6 p-6">
 	<p class="text-2xl font-semibold">Pattern Recognition</p>
-	<div class="mt-8 flex flex-wrap gap-5">
+	<div class="flex flex-wrap gap-5">
 		{#each samplePatternRecognition as { name } (name)}
 			<div class="flex h-50 w-50 items-center justify-center rounded-xl bg-[#D5CEBE]">
 				<p class="text-2xl font-semibold">{name}</p>

@@ -5,8 +5,6 @@ export function getRandomNum(min: number, max: number): number {
 
 // Yo credits yo Fisher-Yates man. Cool algorithm
 export function fisherYatesShuffler<T>(items: T[]) {
-	// let sentinel : T[] = [];
-
 	let lastIndex: number = items.length - 1;
 
 	while (lastIndex > 1) {
@@ -19,3 +17,4 @@ export function fisherYatesShuffler<T>(items: T[]) {
 		lastIndex--;
 	}
 }
+
