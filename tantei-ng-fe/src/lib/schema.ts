@@ -10,7 +10,7 @@ export interface StudywordSchema {
 	kanji: string;
 	furigana: string;
 	latin: string;
-	english: string;
+	translations: string;
 }
 
 export interface StudysetSchema {

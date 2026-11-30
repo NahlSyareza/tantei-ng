@@ -9,6 +9,7 @@
 	import PlayButton from '$lib/assets/PlayButton.svelte';
 	import EditButton from '$lib/assets/EditButton.svelte';
 	import HardcoreButton from '$lib/assets/HardcoreButton.svelte';
+	import { onMount } from 'svelte';
 
 	let { data } = $props();
 	let selectedAnswer = $state<StudywordSchema | null>(null);
@@ -79,7 +80,7 @@
 	}
 
 	function handleAnswerButtonClick(answer: string) {
-		if (selectedAnswer!.english === answer) {
+		if (selectedAnswer!.translations === answer) {
 			generateNewSequence();
 		}
 	}
@@ -88,7 +89,7 @@
 
 	function getStyle(item: StudywordSchema) {
 		if (practiceMode) {
-			if (item.english === selectedAnswer!.english) {
+			if (item.translations === selectedAnswer!.translations) {
 				return 'flex flex-1 text-2xl flex-1 rounded-xl bg-green-600 justify-center items-center';
 			} else {
 				return 'flex flex-1 text-2xl flex-1 rounded-xl bg-red-600 justify-center items-center';
@@ -98,7 +99,8 @@
 		return 'flex flex-1 text-2xl rounded-xl bg-[#D5CEBE] justify-center items-center';
 	}
 
-	let questionDisplayType = $state('english');
+	// qdt for Question Display Type
+	let questionDisplayType = $state('');
 
 	function getQuestionDisplayType(item: StudywordSchema) {
 		if (questionDisplayType == 'furigana') {
@@ -109,10 +111,11 @@
 			return item.kanji;
 		}
 
-		return item.english;
+		return item.translations;
 	}
 
-	let answerDisplayType = $state('kanji');
+	// adt for Answer Display Type
+	let answerDisplayType = $state('');
 
 	function getAnswerDisplayType(item: StudywordSchema) {
 		if (answerDisplayType == 'furigana') {
@@ -123,8 +126,13 @@
 			return item.kanji;
 		}
 
-		return item.english;
+		return item.translations;
 	}
+
+	onMount(() => {
+		answerDisplayType = localStorage.getItem('adt') ?? 'kanji';
+		questionDisplayType = localStorage.getItem('qdt') ?? 'translations';
+	});
 
 	async function queryDelete() {
 		try {
@@ -184,7 +192,7 @@
 							class="flex h-50 w-50 flex-col items-center justify-center rounded-xl bg-[#D5CEBE]"
 						>
 							<p class="text-2xl font-semibold">{item.kanji}</p>
-							<p class="text-center text-xl font-semibold">({item.english})</p>
+							<p class="text-center text-xl font-semibold">({item.translations})</p>
 						</div>
 					{/each}
 				</div>
@@ -197,18 +205,24 @@
 				<select
 					class="rounded-xl bg-[#8a2e32] p-2 text-white focus:outline-none"
 					bind:value={questionDisplayType}
+					onclick={() => {
+						localStorage.setItem('qdt', questionDisplayType);
+					}}
 				>
 					<option value="kanji"> Kanji </option>
 					<option value="furigana"> Furigana </option>
-					<option value="english"> English </option>
+					<option value="translations"> English </option>
 				</select>
 				<select
 					class="rounded-xl bg-[#8a2e32] p-2 text-white focus:outline-none"
 					bind:value={answerDisplayType}
+					onclick={() => {
+						localStorage.setItem('adt', answerDisplayType);
+					}}
 				>
 					<option value="kanji"> Kanji </option>
 					<option value="furigana"> Furigana </option>
-					<option value="english"> English </option>
+					<option value="translations"> English </option>
 				</select>
 				<div class="flex justify-start">
 					<button
@@ -237,7 +251,10 @@
 				</div>
 				<div class="m-4 grid flex-1 grid-cols-2 gap-4">
 					{#each availableAnswers as item, index (index)}
-						<button onclick={() => handleAnswerButtonClick(item.english)} class={getStyle(item)}>
+						<button
+							onclick={() => handleAnswerButtonClick(item.translations)}
+							class={getStyle(item)}
+						>
 							<p class="text-3xl font-semibold">{getAnswerDisplayType(item)}</p>
 						</button>
 					{/each}

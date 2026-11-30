@@ -19,10 +19,10 @@ type JWTSchema struct {
 }
 
 type StudywordSchema struct {
-	Kanji    string `bson:"kanji" json:"kanji"`
-	Furigana string `bson:"furigana" json:"furigana"`
-	Latin    string `bson:"latin" json:"latin"`
-	English  string `bson:"english" json:"english"`
+	Kanji        string `bson:"kanji" json:"kanji"`
+	Furigana     string `bson:"furigana" json:"furigana"`
+	Latin        string `bson:"latin" json:"latin"`
+	Translations string `bson:"translations" json:"translations"`
 }
 
 type StudysetSchema struct {
@@ -38,18 +38,6 @@ type AccountSchema struct {
 	Email    string        `bson:"email" json:"email"`
 	Password string        `bson:"password" json:"password"`
 }
-
-type TrackerRefreshType string
-
-const (
-	Daily  TrackerRefreshType = "Daily"
-	Weekly TrackerRefreshType = "Weekly"
-)
-
-// type TrackedSets struct {
-// 	Id   bson.ObjectID `bson:"_id,omitempty" json:"_id,omitempty"`
-// 	Name string        `bson:"name,omitempty" json:"name,omitempty"`
-// }
 
 type TrackerSchema struct {
 	Id            bson.ObjectID   `bson:"_id,omitempty" json:"_id,omitempty"`

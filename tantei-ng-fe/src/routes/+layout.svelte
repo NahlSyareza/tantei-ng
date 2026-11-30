@@ -26,7 +26,7 @@
 			<div class="fixed h-full w-screen flex-2 bg-gray-400/50" onclick={mobileMenuToggle}></div>
 			<button
 				onclick={mobileMenuToggle}
-				class="fixed flex h-full w-1/2 flex-1 flex-col items-start space-y-8 bg-[#83151b] p-4 text-white"
+				class="fixed flex h-full w-1/2 flex-1 flex-col items-start space-y-12 bg-[#83151b] p-4 text-white"
 			>
 				<a href={resolve('/')} class="text-4xl">
 					{meitanteisan}

@@ -2,3 +2,4 @@ main
 main.exe
 test
 .env
+no_include/

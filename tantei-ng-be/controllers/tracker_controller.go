@@ -276,8 +276,6 @@ func RemoveItemTracker(c *gin.Context) {
 }
 
 func ResetTracker(c *gin.Context) {
-	// _id, err := bson.ObjectIDFromHex(c.Param("param1"))
-
 	rawClaims, exists := c.Get("claims")
 
 	if !exists {

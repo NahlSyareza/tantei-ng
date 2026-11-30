@@ -22,7 +22,7 @@ func RequiresAuthRoutes(router *gin.RouterGroup) {
 	// Should be PUT too
 	router.POST("/tracker/remove_item", controllers.RemoveItemTracker)
 	// Should be PUT
-	router.POST("/tracker/reset", controllers.ResetTracker)
+	router.PUT("/tracker/reset", controllers.ResetTracker)
 	router.POST("/tracker/refresh", controllers.RefreshCheckTracker)
 	router.GET("/tracker", controllers.GetTracker)
 

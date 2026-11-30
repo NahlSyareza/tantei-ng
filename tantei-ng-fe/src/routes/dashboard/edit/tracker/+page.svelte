@@ -41,7 +41,7 @@
 	}
 </script>
 
-<div class="flex flex-1 flex-col space-y-4 p-2">
+<div class="flex flex-1 flex-col items-start space-y-4 p-2">
 	<p class="text-3xl font-semibold">Edit Tracker</p>
 
 	<div class="space-y-2">
@@ -50,12 +50,12 @@
 			{#each trackerMutable.tracked_sets as item, index (index)}
 				<li>
 					<button
-						class="font-semibold text-sky-600"
+						class="font-semibold text-sky-600 text-xl"
 						onclick={() => {
 							trackerMutable.tracked_sets.splice(index, 1);
 						}}
 					>
-						{item} ({findCorrespondingStudyset(item) ? findCorrespondingStudyset(item)?.name : ''})
+						({findCorrespondingStudyset(item) ? findCorrespondingStudyset(item)?.name : ''}) {item}
 					</button>
 				</li>
 			{/each}
@@ -68,11 +68,12 @@
 			{#each data.payload.owned_studyset as item, index (index)}
 				<li>
 					<button
+						class="text-xl"
 						onclick={() => addToTrackedSets(item._id)}
 						class:text-green-600={trackerMutable.tracked_sets.includes(item._id)}
 						class:font-semibold={trackerMutable.tracked_sets.includes(item._id)}
 					>
-						{item._id} ({item.name})
+						({item.name}) {item._id}
 						<!-- <p class="text-green-600"> -->
 						<!-- {trackerMutable.tracked_sets.includes(item._id) ? '(already tracked)' : ''} -->
 						<!-- </p> -->
@@ -82,5 +83,7 @@
 		</ol>
 	</div>
 
-	<button class="rounded-xl border p-2" onclick={queryUpdateTracker}>Update</button>
+	<button class="rounded-xl bg-[#8a2e32] p-2 font-semibold text-white" onclick={queryUpdateTracker}
+		>Update</button
+	>
 </div>

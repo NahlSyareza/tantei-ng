@@ -1,6 +1,10 @@
 <script lang="ts">
+	import { invalidateAll } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import EditButton from '$lib/assets/EditButton.svelte';
+	import RefreshButton from '$lib/assets/RefreshButton.svelte';
+	import { api } from '$lib/route.js';
+	import type { StudysetSchema } from '$lib/schema.js';
 
 	let { data } = $props();
 
@@ -36,6 +40,28 @@
 	function checkUntracked(_id: string): boolean {
 		return !data.payload.tracker.tracked_sets.includes(_id);
 	}
+
+	async function queryResetTracker() {
+		try {
+			await api.put('/tracker/reset', {}, { headers: { Authorization: 'Bearer ' + data.token } });
+		} catch (e) {
+			console.error(e);
+		}
+
+		await invalidateAll();
+	}
+
+	function findCorrespondingStudyset(_id: string): StudysetSchema | null {
+		let foundables: StudysetSchema | null = null;
+
+		data.payload.studyset_arr.find((v) => {
+			if (v._id == _id) {
+				foundables = v;
+			}
+		});
+
+		return foundables;
+	}
 </script>
 
 <div class="flex flex-1 flex-col space-y-6 p-6">
@@ -44,16 +70,22 @@
 		<a href={resolve('/dashboard/edit/tracker')} class="rounded-xl bg-yellow-500 p-2">
 			<EditButton height="20" width="20" stroke="white" />
 		</a>
+		<button onclick={queryResetTracker} class="rounded-xl bg-red-500 p-2">
+			<RefreshButton height="20" width="20" stroke="white" />
+		</button>
 	</div>
 
-	<div class="flex flex-col w-fit rounded-xl bg-[#D5CEBE] p-4">
+	<div class="flex w-fit flex-col rounded-xl bg-[#D5CEBE] p-4">
 		<p class="text-xl font-semibold">Remaining:</p>
 		{#if !data.payload.tracker.remaining_sets.length}
 			<p class="text-xl font-semibold">Mission complete!</p>
 		{:else}
 			<ul>
 				{#each data.payload.tracker.remaining_sets as item, index (index)}
-					<li>
+					<li class="flex space-x-2">
+						<p class="text-xl">
+							({findCorrespondingStudyset(item) ? findCorrespondingStudyset(item)?.name : ''})
+						</p>
 						<p class="text-xl">{item}</p>
 					</li>
 				{/each}
