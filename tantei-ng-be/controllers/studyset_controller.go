@@ -13,8 +13,7 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
-func GetStudysets(c *gin.Context) {
-	// c.Writer.Header().Set("Access-Control-Allow-Origin", "*")
+func GetOwnedStudyset(c *gin.Context) {
 	rawClaims, exists := c.Get("claims")
 
 	if !exists {
@@ -52,7 +51,7 @@ func GetStudysets(c *gin.Context) {
 	})
 }
 
-func GetStudyset(c *gin.Context) {
+func ReadStudyset(c *gin.Context) {
 	var collection *mongo.Collection = models.StudysetCollection()
 	var studysetParam = c.Param("studyset")
 

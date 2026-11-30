@@ -24,7 +24,7 @@
 	<p class="text-5xl font-semibold">Get Started!</p>
 </div>
 
-<div class="relative flex h-207 w-full flex-col">
+<div class="flex h-207 w-full flex-col">
 	<div class="flex h-[50%]">
 		<button
 			class="flex h-full w-[33%] items-end justify-center bg-[#D5CEBE]"
@@ -66,7 +66,7 @@
 	</button>
 </div>
 
-<div class="relative flex h-250 w-full bg-[#E6E3D1]">
+<!-- <div class="relative flex h-250 w-full bg-[#E6E3D1]">
 	<div class="absolute mt-25 ml-24 rounded-2xl bg-[#D5CEBE] p-10 drop-shadow-md drop-shadow-black">
 		<p class="text-3xl font-semibold underline">Personalize your learning!</p>
 		<p class="mt-4 ml-4 text-3xl font-semibold">Create your own learning sets</p>
@@ -79,4 +79,4 @@
 		<p class="text-3xl font-semibold underline">Simplicity in itself!</p>
 		<p class="mt-4 ml-4 text-3xl font-semibold">Tailor the platform to your liking</p>
 	</div>
-</div>
+</div> -->

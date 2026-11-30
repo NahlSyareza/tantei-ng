@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types';
-import { api } from '$lib/aux/route';
+import { api } from '$lib/route';
 import { isAxiosError } from 'axios';
-import type { StudysetSchema } from '$lib/aux/schema';
+import type { StudysetSchema } from '$lib/schema';
 import { redirect } from '@sveltejs/kit';
 
 export const load: PageServerLoad = async ({ params, cookies }) => {

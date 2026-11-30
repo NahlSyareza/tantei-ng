@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import type { LayoutServerLoad } from './$types';
-import type { JWTSchema } from '$lib/aux/schema';
-import { api } from '$lib/aux/route';
+import type { JWTSchema } from '$lib/schema';
+import { api } from '$lib/route';
 
 export const load: LayoutServerLoad = async ({ cookies }) => {
 	const token = cookies.get('token') ?? '';

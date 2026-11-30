@@ -24,6 +24,7 @@ export interface TrackerSchema {
 	_id: string;
 	owner: string;
 	remaining_sets: string[];
+	tracked_sets: string[];
 	last_time: string | null;
 	refresh_type: string;
 }

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { api } from '$lib/aux/route';
+	import { api } from '$lib/route';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 

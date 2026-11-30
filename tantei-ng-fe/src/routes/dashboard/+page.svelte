@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import EditButton from '$lib/assets/EditButton.svelte';
 
 	let { data } = $props();
 
@@ -17,17 +18,47 @@
 			name: 'PR4'
 		}
 	];
+
+	function checkDone(_id: string): boolean {
+		return (
+			!data.payload.tracker.remaining_sets.includes(_id) &&
+			data.payload.tracker.tracked_sets.includes(_id)
+		);
+	}
+
+	function checkNotDone(_id: string): boolean {
+		return (
+			data.payload.tracker.remaining_sets.includes(_id) &&
+			data.payload.tracker.remaining_sets.includes(_id)
+		);
+	}
+
+	function checkUntracked(_id: string): boolean {
+		return !data.payload.tracker.tracked_sets.includes(_id);
+	}
 </script>
 
 <div class="flex flex-1 flex-col space-y-6 p-6">
-	<p class="text-2xl font-semibold">Recap</p>
-	<div class="flex w-1/2 bg-amber-400">
-		<div class="flex flex-1 flex-col items-end bg-red-200">
-			<p>Remaining</p>
-		</div>
-		<div class="flex flex-1 flex-col bg-blue-200">
-			<p>Remains</p>
-		</div>
+	<div class="flex space-x-2">
+		<p class="text-2xl font-semibold">Tracker Statistics</p>
+		<a href={resolve('/dashboard/edit/tracker')} class="rounded-xl bg-yellow-500 p-2">
+			<EditButton height="20" width="20" stroke="white" />
+		</a>
+	</div>
+
+	<div class="flex flex-col w-fit rounded-xl bg-[#D5CEBE] p-4">
+		<p class="text-xl font-semibold">Remaining:</p>
+		{#if !data.payload.tracker.remaining_sets.length}
+			<p class="text-xl font-semibold">Mission complete!</p>
+		{:else}
+			<ul>
+				{#each data.payload.tracker.remaining_sets as item, index (index)}
+					<li>
+						<p class="text-xl">{item}</p>
+					</li>
+				{/each}
+			</ul>
+		{/if}
 	</div>
 </div>
 <div class="flex flex-1 flex-col space-y-6 p-6">
@@ -38,11 +69,26 @@
 				href={resolve(`/dashboard/${item._id}`)}
 				class="flex h-50 w-50 items-center justify-center rounded-xl bg-[#D5CEBE]"
 			>
-				<p class="text-center text-2xl font-semibold">{item.name}</p>
+				<p
+					title={checkUntracked(item._id)
+						? 'This set is not inside the tracked list!'
+						: checkDone(item._id)
+							? 'You have done this set today!'
+							: 'You have not done this set today!'}
+					class="rounded-xl p-2 text-center text-2xl font-semibold"
+					class:text-green-800={checkDone(item._id)}
+					class:bg-green-200={checkDone(item._id)}
+					class:text-yellow-800={checkNotDone(item._id)}
+					class:bg-yellow-200={checkNotDone(item._id)}
+					class:text-red-800={checkUntracked(item._id)}
+					class:bg-red-200={checkUntracked(item._id)}
+				>
+					{item.name}
+				</p>
 			</a>
 		{/each}
 		<a
-			href={resolve('/dashboard/create')}
+			href={resolve('/dashboard/create/studyset')}
 			class="flex h-50 w-50 items-center justify-center rounded-xl bg-[#E6E3D1]"
 		>
 			<p class="text-4xl font-semibold">+</p>

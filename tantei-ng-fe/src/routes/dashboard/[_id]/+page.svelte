@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { api } from '$lib/aux/route';
+	import { api } from '$lib/route';
 	import { resolve } from '$app/paths';
-	import { fisherYatesShuffler, getRandomNum } from '$lib/aux/helper_functions';
+	import { fisherYatesShuffler, getRandomNum } from '$lib/helper_functions';
 	import { isAxiosError } from 'axios';
 	import { goto } from '$app/navigation';
-	import type { StudywordSchema } from '$lib/aux/schema';
+	import type { StudywordSchema } from '$lib/schema';
 	import DeleteButton from '$lib/assets/DeleteButton.svelte';
 	import PlayButton from '$lib/assets/PlayButton.svelte';
 	import EditButton from '$lib/assets/EditButton.svelte';
@@ -242,8 +242,13 @@
 						</button>
 					{/each}
 				</div>
+				{#if data.isMobile}
+					<div class="flex-1"></div>
+				{/if}
 			</div>
-			<div class="flex-1"></div>
+			{#if !data.isMobile}
+				<div class="flex-1"></div>
+			{/if}
 		{/if}
 	</div>
 {/if}

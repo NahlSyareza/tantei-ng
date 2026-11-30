@@ -2,8 +2,8 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import DeleteButton from '$lib/assets/DeleteButton.svelte';
-	import type { StudywordSchema } from '$lib/aux/schema';
-	import { api } from '../../../../lib/aux/route';
+	import type { StudywordSchema } from '$lib/schema';
+	import { api } from '$lib/route';
 
 	let { data } = $props();
 
@@ -21,7 +21,7 @@
 	async function updateStudyset() {
 		try {
 			const res = await api.put(
-				`/studyset/${data.id}`,
+				`/studyset/${data._id}`,
 				{
 					name: name,
 					items: items
@@ -36,7 +36,7 @@
 
 			console.log(res.data);
 
-			goto(resolve(`/dashboard/${data.id}`));
+			goto(resolve(`/dashboard/${data._id}`));
 		} catch (e) {
 			console.error(e);
 		}

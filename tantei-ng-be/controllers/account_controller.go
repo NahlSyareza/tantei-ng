@@ -12,23 +12,42 @@ import (
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
+	"golang.org/x/crypto/bcrypt"
 )
 
 func RegisterAccount(c *gin.Context) {
 	var collection *mongo.Collection = models.AccountCollection()
 
-	var doc models.AccountSchema
+	type Req struct {
+		Name     string `json:"name" binding:"required"`
+		Email    string `json:"email" binding:"required"`
+		Password string `json:"password" binding:"required"`
+	}
 
-	var err = c.BindJSON(&doc)
+	var req Req
+
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"message": "Bad request. Please check your inputs!",
+		})
+	}
+
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(req.Password), 12)
 
 	if err != nil {
 		panic(err)
 	}
 
+	doc := models.AccountSchema{
+		Name:     req.Name,
+		Email:    req.Email,
+		Password: string(hashedPassword),
+	}
+
 	collection.InsertOne(context.TODO(), doc)
 
-	c.IndentedJSON(http.StatusCreated, gin.H{
-		"msg": "Successfully registered new account",
+	c.JSON(http.StatusCreated, gin.H{
+		"message": "Successfully registered new account",
 	})
 }
 
@@ -50,7 +69,7 @@ func LoginAccount(c *gin.Context) {
 
 	var collection = models.AccountCollection()
 
-	var filter = bson.M{"email": req.Email, "password": req.Password}
+	var filter = bson.M{"email": req.Email}
 
 	err = collection.FindOne(context.TODO(), filter).Decode(&doc)
 
@@ -58,16 +77,34 @@ func LoginAccount(c *gin.Context) {
 		switch err {
 		case mongo.ErrNoDocuments:
 			c.JSON(http.StatusOK, gin.H{
-				"msg": "Incorrect username or password!",
+				"message": "Invalid email or password",
 			})
+			return
 
 		default:
 			c.JSON(http.StatusInternalServerError, gin.H{
-				"msg": "Internal server error",
+				"message": "Internal server error",
 			})
+			return
 		}
+	}
 
-		panic(err)
+	err = bcrypt.CompareHashAndPassword([]byte(doc.Password), []byte(req.Password))
+
+	if err != nil {
+		switch err {
+		case bcrypt.ErrMismatchedHashAndPassword:
+			c.JSON(http.StatusUnauthorized, gin.H{
+				"message": "Invalid email or password",
+			})
+			return
+
+		default:
+			c.JSON(http.StatusInternalServerError, gin.H{
+				"message": "Internal server error",
+			})
+			return
+		}
 	}
 
 	type CustomClaims struct {
@@ -92,11 +129,12 @@ func LoginAccount(c *gin.Context) {
 	c.SetSameSite(http.SameSiteStrictMode)
 	c.SetCookie("token", s, 1800, "/", "", false, true)
 
-	OwnedSetsAccount(doc.Id.Hex())
+	var setIds []bson.ObjectID
+	GetTrackedSetsAndReset(&setIds, doc.Id)
 
 	c.IndentedJSON(http.StatusOK, gin.H{
-		"msg":   "Login success!!",
-		"token": s,
+		"message": "Login success!!",
+		"token":   s,
 	})
 }
 
@@ -118,7 +156,8 @@ func VerifyAccount(c *gin.Context) {
 
 // Integrated into the login func already
 // func OwnedSetsByAccount(c* gin.Context){
-func OwnedSetsAccount(oid_par string) {
+// Plan to be deprecated
+func OwnedSetsAccountDEP(oid_par string) {
 	// Try retrieve ALL created sets from an owner
 	// oid is the owner's ObjectID
 	// oid, err := bson.ObjectIDFromHex(c.Param("oid"))
@@ -151,7 +190,7 @@ func OwnedSetsAccount(oid_par string) {
 	}
 
 	if len(results) == 0 {
-		// c.JSON(http.StatusOK, gin.H{"msg": "This account either doesn't exist or doesn't have any sets owned"})
+		// c.JSON(http.StatusOK, gin.H{"message": "This account either doesn't exist or doesn't have any sets owned"})
 		return
 	}
 
@@ -171,9 +210,10 @@ func OwnedSetsAccount(oid_par string) {
 	if err != nil {
 		switch err {
 		case mongo.ErrNoDocuments:
+			ima := time.Now()
 			trackerCollection.InsertOne(context.TODO(), models.TrackerSchema{
 				Owner:         oid,
-				LastTime:      time.Now(),
+				UpdatedAt:     &ima,
 				RemainingSets: setIds,
 			})
 

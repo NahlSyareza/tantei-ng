@@ -11,18 +11,21 @@ func RequiresAuthRoutes(router *gin.RouterGroup) {
 
 	router.GET("/account/verify", controllers.VerifyAccount)
 
-	router.GET("/studysets", controllers.GetStudysets)
-	router.GET("/studyset/:studyset", controllers.GetStudyset)
-
+	router.GET("/studyset/owned", controllers.GetOwnedStudyset)
+	router.GET("/studyset/:studyset", controllers.ReadStudyset)
 	router.POST("/studyset", controllers.CreateStudyset)
+	router.PUT("/studyset/:studyset", controllers.UpdateStudyset)
+	router.DELETE("/studyset/:studyset", controllers.DeleteStudyset)
+
+	router.POST("/tracker", controllers.CreateTracker)
+	router.PUT("/tracker", controllers.UpdateTracker)
+	// Should be PUT too
 	router.POST("/tracker/remove_item", controllers.RemoveItemTracker)
+	// Should be PUT
 	router.POST("/tracker/reset", controllers.ResetTracker)
 	router.POST("/tracker/refresh", controllers.RefreshCheckTracker)
 	router.GET("/tracker", controllers.GetTracker)
 
-	router.PUT("/studyset/:studyset", controllers.UpdateStudyset)
-
-	router.DELETE("/studyset/:studyset", controllers.DeleteStudyset)
 }
 
 func NgSetRoutes(router *gin.Engine) {

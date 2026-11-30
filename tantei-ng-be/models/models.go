@@ -2,6 +2,7 @@ package models
 
 import (
 	"fmt"
+	"log"
 	"tantei-ng/db"
 	"time"
 
@@ -45,17 +46,18 @@ const (
 	Weekly TrackerRefreshType = "Weekly"
 )
 
-type TrackedSets struct {
-	Id   bson.ObjectID `bson:"_id,omitempty" json:"_id,omitempty"`
-	Name string        `bson:"name,omitempty" json:"name,omitempty"`
-}
+// type TrackedSets struct {
+// 	Id   bson.ObjectID `bson:"_id,omitempty" json:"_id,omitempty"`
+// 	Name string        `bson:"name,omitempty" json:"name,omitempty"`
+// }
 
 type TrackerSchema struct {
-	Id            bson.ObjectID      `bson:"_id,omitempty" json:"_id,omitempty"`
-	Owner         bson.ObjectID      `bson:"owner" json:"owner"`
-	RemainingSets []bson.ObjectID    `bson:"remaining_sets,omitempty" json:"remaining_sets,omitempty"`
-	LastTime      time.Time          `bson:"last_time,omitempty" json:"last_time,omitempty"`
-	RefreshType   TrackerRefreshType `bson:"refresh_type" json:"refresh_type"`
+	Id            bson.ObjectID   `bson:"_id,omitempty" json:"_id,omitempty"`
+	Owner         bson.ObjectID   `bson:"owner" json:"owner"`
+	RemainingSets []bson.ObjectID `bson:"remaining_sets" json:"remaining_sets"`
+	TrackedSets   []bson.ObjectID `bson:"tracked_sets" json:"tracked_sets"`
+	UpdatedAt     *time.Time      `bson:"updated_at" json:"updated_at"`
+	RefreshType   string          `bson:"refresh_type" json:"refresh_type"`
 }
 
 func StudysetCollection() *mongo.Collection {
@@ -89,4 +91,13 @@ func TrackerCollection() *mongo.Collection {
 	collection := db.Client.Database("tantei").Collection("trackers")
 
 	return collection
+}
+
+func GetCollection(collectionName string) *mongo.Collection {
+	if db.Client == nil {
+		log.Println("Database client error!")
+		return nil
+	}
+
+	return db.Client.Database("tantei").Collection(collectionName)
 }

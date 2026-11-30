@@ -1,5 +1,5 @@
-import { api } from '$lib/aux/route';
-import type { StudysetSchema } from '$lib/aux/schema';
+import { api } from '$lib/route';
+import type { StudysetSchema } from '$lib/schema';
 import type { PageServerLoad } from './$types';
 import { isAxiosError } from 'axios';
 
