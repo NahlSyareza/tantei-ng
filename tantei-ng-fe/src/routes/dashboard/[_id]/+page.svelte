@@ -178,7 +178,7 @@
 						</button>
 
 						<a
-							href={resolve(`/dashboard/hardcore/${data._id}`)}
+							href={resolve(`/dashboard/${data._id}/hardcore`)}
 							class="rounded-full bg-purple-600 p-4"
 						>
 							<HardcoreButton width="35" height="35" stroke="white" />

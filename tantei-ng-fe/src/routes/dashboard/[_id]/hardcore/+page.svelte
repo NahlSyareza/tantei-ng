@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { fisherYatesShuffler, getRandomNum } from '$lib/aux/helper_functions';
-	import { api } from '$lib/aux/route';
-	import type { StudywordSchema } from '$lib/aux/schema.js';
+	import { fisherYatesShuffler, getRandomNum } from '$lib/helper_functions';
+	import { api } from '$lib/route';
+	import type { StudywordSchema } from '$lib/schema.js';
 
 	let { data } = $props();
 	let itemsProxy = $state(
@@ -89,7 +89,7 @@
 				<p>{itemsProxy.length} / {data.payload?.studyset.items.length}</p>
 			</div>
 			<div class="flex flex-3 flex-col items-center">
-				<p>Selected answer: {selectedAnswer.english}</p>
+				<p>Selected answer: {selectedAnswer.translations}</p>
 				<div>
 					{#if itemsProxy.length > 0}
 						{#each optionItems as item, index (index)}
