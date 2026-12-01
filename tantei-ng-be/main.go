@@ -14,12 +14,29 @@ import (
 )
 
 func main() {
+	err := godotenv.Load()
+
+	if err != nil {
+		log.Println("Godotenv failed to load!")
+	}
+
 	jsonwebtoken.GenerateKeyPairs()
 
 	db.DbConnect()
 
-	// EDIT THIS AIGHT
-	// gin.SetMode(gin.ReleaseMode)
+	deployment := os.Getenv("DEPLOYMENT")
+
+	switch deployment {
+	case "dev":
+		gin.SetMode(gin.DebugMode)
+
+	case "prod":
+		gin.SetMode(gin.ReleaseMode)
+
+	default:
+		log.Fatal("Unrecognized deployment type")
+
+	}
 
 	router := gin.Default()
 
@@ -45,13 +62,7 @@ func main() {
 
 	routes.RequiresAuthRoutes(requiresAuthRouter)
 
-	// routes.WordRoutes(router)
 	routes.NgSetRoutes(router)
-
-	err := godotenv.Load()
-	if err != nil {
-		log.Println("Godotenv failed to load!")
-	}
 
 	port := os.Getenv("PORT")
 	if port == "" {

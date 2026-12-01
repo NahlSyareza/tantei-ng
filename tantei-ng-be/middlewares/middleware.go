@@ -23,7 +23,6 @@ func AuthenticateJWT() gin.HandlerFunc {
 		log.Println("Auth header: " + authHeader)
 
 		if err != nil {
-			log.Println("Actual error" + err.Error())
 			c.JSON(http.StatusUnauthorized, gin.H{
 				"msg": "Unauthorized token",
 			})

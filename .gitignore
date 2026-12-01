@@ -1,2 +1,4 @@
 .env
 compose.yaml
+
+local/

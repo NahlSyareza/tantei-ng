@@ -7,8 +7,6 @@ import type { StudysetSchema, TrackerSchema } from '$lib/schema';
 export const load: PageServerLoad = async ({ cookies }) => {
 	const token = cookies.get('token') ?? '';
 	
-	console.log(`Page Token: ${token}`)
-
 	interface DataSchema {
 		payload: {
 			studyset_arr: StudysetSchema[];
