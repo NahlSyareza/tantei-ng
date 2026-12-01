@@ -24,7 +24,7 @@ func main() {
 	router := gin.Default()
 
 	corsConfig := cors.New(cors.Config{
-		AllowOrigins:     []string{"http://127.0.0.1:5173", "http://127.0.0.1:4173", "http://192.168.101.124:5173", "http://192.168.18.16:5173"},
+		AllowOrigins:     []string{"http://127.0.0.1:5173", "http://127.0.0.1:4173", "https://tantei-ng-fe.vercel.app", "http://192.168.18.16:5173"},
 		AllowMethods:     []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
 		AllowHeaders:     []string{"Origin", "Content-Type", "Accept", "Authorization", "withCredentials"},
 		ExposeHeaders:    []string{"Content-Length"},
