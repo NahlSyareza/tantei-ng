@@ -5,6 +5,8 @@ import { api } from '$lib/route';
 
 export const load: LayoutServerLoad = async ({ cookies }) => {
 	const token = cookies.get('token') ?? '';
+	
+	console.log(`Layout Token: ${token}`)
 
 	if (!token.length) {
 		redirect(303, '/login');
