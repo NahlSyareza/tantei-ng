@@ -1,6 +1,5 @@
 import type { PageServerLoad } from './$types';
 import { api } from '$lib/route';
-import { isAxiosError } from 'axios';
 import { redirect } from '@sveltejs/kit';
 import type { StudysetSchema, TrackerSchema } from '$lib/schema';
 // import type { Studyset } from '$lib/aux/data_interfaces';
@@ -43,9 +42,7 @@ export const load: PageServerLoad = async ({ cookies }) => {
 
 		data.payload.tracker = res.data.payload;
 	} catch (error) {
-		if (isAxiosError(error)) {
-			console.error(error.message);
-		}
+		console.error(error)
 	}
 
 	try {
@@ -62,9 +59,7 @@ export const load: PageServerLoad = async ({ cookies }) => {
 
 		data.payload.studyset_arr = res.data.payload;
 	} catch (error) {
-		if (isAxiosError(error)) {
-			console.error(error.message);
-		}
+		console.error(error)
 	}
 
 	return data;
