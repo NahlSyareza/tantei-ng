@@ -127,7 +127,7 @@ func LoginAccount(c *gin.Context) {
 	s, err := token.SignedString(jsonwebtoken.PriKey)
 
 	c.SetSameSite(http.SameSiteStrictMode)
-	c.SetCookie("token", s, 1800, "/", "", false, true)
+	c.SetCookie("token", s, 1800, "/", ".vercel.app", false, true)
 
 	var setIds []bson.ObjectID
 	GetTrackedSetsAndReset(&setIds, doc.Id)
