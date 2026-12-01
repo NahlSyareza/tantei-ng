@@ -1,8 +1,0 @@
-{
-    "rewrites": [
-        {
-            "source": "/:path*",
-            "destination": "https://tantei-ng-be.vercel.app/:path*"
-        }
-    ]
-}

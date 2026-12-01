@@ -8,7 +8,12 @@
 
 	async function attemptSignIn() {
 		try {
-			const res = await api.post(
+			interface Res {
+				message: string;
+				token: string;
+			}
+
+			const res = await api.post<Res>(
 				'/account/login',
 				{
 					email: emailInput,
@@ -19,9 +24,7 @@
 				}
 			);
 
-			if (res.status == 200) {
-				console.log(res.data);
-			}
+			document.cookie = `token=${res.data.token}; Path=/; Max-Age=1800; SameSite=Lax; Secure`;
 
 			goto(resolve('/dashboard'));
 		} catch (e) {
