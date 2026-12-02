@@ -1,7 +1,6 @@
 package middlewares
 
 import (
-	"log"
 	"net/http"
 	"strings"
 	"tantei-ng/jsonwebtoken"
@@ -19,8 +18,6 @@ func AuthenticateJWT() gin.HandlerFunc {
 		token, err := jwt.Parse(authHeader, func(t *jwt.Token) (any, error) {
 			return &jsonwebtoken.PriKey.PublicKey, nil
 		}, jwt.WithValidMethods([]string{jwt.SigningMethodES256.Alg()}))
-
-		log.Println("Auth header: " + authHeader)
 
 		if err != nil {
 			c.JSON(http.StatusUnauthorized, gin.H{

@@ -32,6 +32,8 @@ func NgSetRoutes(router *gin.Engine) {
 	router.POST("/account/register", controllers.RegisterAccount)
 	router.POST("/account/login", controllers.LoginAccount)
 	// router.POST("/account/owned/:oid", controllers.OwnedSetsByAccount)
+	
+	router.PUT("/gullywax", controllers.Gullywax)
 
 	// router.GET("/radical_lists", controllers.GetRadicalLists)
 	// router.POST("/radical_list", controllers.CreateRadicalList)

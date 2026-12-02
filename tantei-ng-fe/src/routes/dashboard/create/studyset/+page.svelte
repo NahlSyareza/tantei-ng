@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { api } from '$lib/route.js';
-	import { invalidateAll } from '$app/navigation';
+	import { goto } from '$app/navigation';
 	import type { StudywordSchema } from '$lib/schema.js';
 	import DeleteButton from '$lib/assets/DeleteButton.svelte';
+	import { resolve } from '$app/paths';
 
 	let { data } = $props();
 
@@ -21,7 +22,7 @@
 
 	async function queryInsert() {
 		try {
-			const res = await api.post(
+			await api.post(
 				'/studyset',
 				{
 					name: studysetName,
@@ -36,9 +37,7 @@
 				}
 			);
 
-			console.log(res.data);
-
-			await invalidateAll();
+			goto(resolve('/dashboard'));
 		} catch (e) {
 			console.error(e);
 		}

@@ -1,3 +1,5 @@
+import type { StudywordSchema } from "./schema";
+
 // Min and max number is included as a possibilty
 export function getRandomNum(min: number, max: number): number {
 	return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -5,16 +7,48 @@ export function getRandomNum(min: number, max: number): number {
 
 // Yo credits yo Fisher-Yates man. Cool algorithm
 export function fisherYatesShuffler<T>(items: T[]) {
-	let lastIndex: number = items.length - 1;
+	for (let i = items.length - 1; i > 0; i--) {
+		const j = Math.floor(Math.random() * (i + 1));
 
-	while (lastIndex > 1) {
-		const diceNum: number = getRandomNum(0, lastIndex);
-		if (diceNum != lastIndex) {
-			const temp: T = items[diceNum];
-			items[diceNum] = items[lastIndex];
-			items[lastIndex] = temp;
-		}
-		lastIndex--;
+		[items[i], items[j]] = [items[j], items[i]];
 	}
 }
 
+export function regenerateSequence(originalArr: StudywordSchema[], clonedArr: StudywordSchema[], question: StudywordSchema, answers: StudywordSchema[]) {
+	if (!clonedArr.length) {
+		console.log("Refilling...")
+	}
+
+	const io = clonedArr.length - 1;
+	const jo = Math.floor(Math.random() * (io + 1))
+	const so = clonedArr.splice(jo, 1)[0]
+
+	question.furigana = so.furigana
+	question.kanji = so.kanji
+	question.latin = so.latin
+	question.translations = so.translations
+
+	answers.push(question)
+
+	while (answers.length < 4) {
+		const il = 3;
+		const jl = Math.floor(Math.random() * (il + 1))
+		const selectedRandom = originalArr[jl]
+
+		let flag = true
+
+		if (answers.length) {
+			answers.forEach(e => {
+				if (e.kanji == selectedRandom.kanji) {
+					flag = false
+				}
+			})
+		}
+
+		if (flag) {
+			answers.push(selectedRandom)
+		}
+	}
+
+	fisherYatesShuffler<StudywordSchema>(answers)
+}

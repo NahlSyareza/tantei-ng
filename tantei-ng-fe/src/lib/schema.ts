@@ -28,3 +28,5 @@ export interface TrackerSchema {
 	last_time: string | null;
 	refresh_type: string;
 }
+
+export type Pointer<T> = { value: T }
