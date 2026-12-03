@@ -18,11 +18,25 @@ type JWTSchema struct {
 	Sub  string `json:"sub"`
 }
 
+// type StudywordSchemaNG struct {
+// 	Kanji        string   `bson:"kanji" json:"kanji"`
+// 	Furigana     string   `bson:"furigana" json:"furigana"`
+// 	Latin        string   `bson:"latin" json:"latin"`
+// 	Translations []string `bson:"translations" json:"translations"`
+// }
+
+// type StudysetSchemaNG struct {
+// 	Id    bson.ObjectID       `bson:"_id,omitempty" json:"_id,omitempty"`
+// 	Owner bson.ObjectID       `bson:"owner" json:"owner"`
+// 	Name  string              `bson:"name" json:"name"`
+// 	Items []StudywordSchemaNG `bson:"items,omitempty" json:"items,omitempty"`
+// }
+
 type StudywordSchema struct {
-	Kanji        string `bson:"kanji" json:"kanji"`
-	Furigana     string `bson:"furigana" json:"furigana"`
-	Latin        string `bson:"latin" json:"latin"`
-	Translations string `bson:"translations" json:"translations"`
+	Kanji        string   `bson:"kanji" json:"kanji"`
+	Furigana     string   `bson:"furigana" json:"furigana"`
+	Latin        string   `bson:"latin" json:"latin"`
+	Translations []string `bson:"translations" json:"translations"`
 }
 
 type StudysetSchema struct {

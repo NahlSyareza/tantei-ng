@@ -19,9 +19,7 @@ func RequiresAuthRoutes(router *gin.RouterGroup) {
 
 	router.POST("/tracker", controllers.CreateTracker)
 	router.PUT("/tracker", controllers.UpdateTracker)
-	// Should be PUT too
-	router.POST("/tracker/remove_item", controllers.RemoveItemTracker)
-	// Should be PUT
+	router.PUT("/tracker/remove_item", controllers.RemoveItemTracker)
 	router.PUT("/tracker/reset", controllers.ResetTracker)
 	router.POST("/tracker/refresh", controllers.RefreshCheckTracker)
 	router.GET("/tracker", controllers.GetTracker)
@@ -32,8 +30,9 @@ func NgSetRoutes(router *gin.Engine) {
 	router.POST("/account/register", controllers.RegisterAccount)
 	router.POST("/account/login", controllers.LoginAccount)
 	// router.POST("/account/owned/:oid", controllers.OwnedSetsByAccount)
-	
+
 	router.PUT("/gullywax", controllers.Gullywax)
+	router.GET("/east_of_all/:studyset", controllers.EastOfAll)
 
 	// router.GET("/radical_lists", controllers.GetRadicalLists)
 	// router.POST("/radical_list", controllers.CreateRadicalList)

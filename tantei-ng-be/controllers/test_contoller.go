@@ -2,6 +2,7 @@ package controllers
 
 import (
 	"context"
+	"log"
 	"net/http"
 	"tantei-ng/models"
 
@@ -68,7 +69,7 @@ func Gullywax(c *gin.Context) {
 		opressor.Furigana = v.Furigana
 		opressor.Kanji = v.Kanji
 		opressor.Latin = v.Latin
-		opressor.Translations = []string{v.Translations}
+		// opressor.Translations = []string{v.Translations}
 
 		replacement = append(replacement, opressor)
 	}
@@ -83,5 +84,34 @@ func Gullywax(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{
 		"message": "Transformed Studyset " + req.StudysetId,
+	})
+}
+
+func EastOfAll(c *gin.Context) {
+	collection := models.GetCollection("studysets")
+
+	studyset := c.Param("studyset")
+
+	log.Println(studyset)
+
+	studysetOid, err := bson.ObjectIDFromHex(studyset)
+
+	if err != nil {
+		panic(err)
+	}
+
+	var doc models.StudysetSchema
+
+	filter := bson.M{"_id": studysetOid}
+
+	err = collection.FindOne(context.TODO(), filter).Decode(&doc)
+
+	if err != nil {
+		panic(err)
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": "You aight white boy",
+		"payload": doc,
 	})
 }

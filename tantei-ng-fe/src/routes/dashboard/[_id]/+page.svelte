@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { api } from '$lib/route';
 	import { resolve } from '$app/paths';
-	import { fisherYatesShuffler, getRandomNum } from '$lib/helper_functions';
+	import { four4444, regenerateSequence } from '$lib/helper_functions';
 	import { isAxiosError } from 'axios';
 	import { goto } from '$app/navigation';
 	import type { StudywordSchema } from '$lib/schema';
@@ -12,57 +12,51 @@
 	import { onMount } from 'svelte';
 
 	let { data } = $props();
-	let selectedAnswer = $state<StudywordSchema | null>(null);
-	let availableAnswers: StudywordSchema[] = $state([]);
+	let question = $state<StudywordSchema>({
+		furigana: '',
+		kanji: '',
+		latin: '',
+		translations: ['']
+	});
+	let answers: StudywordSchema[] = $state([]);
 	let hasStarted: boolean = $state(false);
+	let items: StudywordSchema[] = $state(data.payload?.studyset.items ?? []);
 	let itemsProxy: StudywordSchema[] = $state(
 		data.payload?.studyset.items ? structuredClone(data.payload?.studyset.items) : []
 	);
 
-	async function generateNewSequence() {
-		if (!data.payload?.studyset.items || !itemsProxy) {
+	async function regenIV() {
+		if (!items.length) {
+			console.error('Items is empty dawg???');
 			return;
 		}
 
-		if (itemsProxy.length < 1) {
-			itemsProxy = structuredClone(data.payload?.studyset.items);
+		const shouldMarkDone = regenerateSequence(
+			$state.snapshot(items),
+			itemsProxy,
+			question,
+			answers
+		);
 
-			let payload = {
-				set_id: data._id,
-				owner_id: data.user?.sub
-			};
-
-			await api.post(`/tracker/remove_item`, payload, {
-				headers: {
-					Authorization: 'Bearer ' + data.token
-				}
-			});
-		}
-
-		let randomNumber: number = getRandomNum(0, itemsProxy.length - 1);
-		selectedAnswer = itemsProxy[randomNumber];
-		let selectedAnswerProxy: StudywordSchema = itemsProxy[randomNumber];
-		itemsProxy.splice(randomNumber, 1);
-
-		let availableAnswersProxy: StudywordSchema[] = [];
-		availableAnswersProxy = [];
-
-		while (availableAnswersProxy.length < 4) {
-			let randomNumber: number = getRandomNum(0, data.payload?.studyset.items.length - 1);
-			let rolledItem: StudywordSchema = data.payload?.studyset.items[randomNumber];
-			if (!availableAnswersProxy.some((e) => e.kanji == rolledItem.kanji)) {
-				availableAnswersProxy.push(rolledItem);
+		if (shouldMarkDone) {
+			console.log("Wasn't in it for the trophy just the fucking recognition");
+			try {
+				await api.put(
+					'/tracker/remove_item',
+					{
+						set_id: data._id,
+						owner_id: data.user?.sub
+					},
+					{
+						headers: {
+							Authorization: 'Bearer ' + data.token
+						}
+					}
+				);
+			} catch (e) {
+				console.error(e);
 			}
 		}
-
-		if (!availableAnswersProxy.some((e) => e.kanji == selectedAnswerProxy.kanji)) {
-			let lastIndex: number = availableAnswersProxy.length - 1;
-			availableAnswersProxy[lastIndex] = selectedAnswerProxy;
-		}
-
-		fisherYatesShuffler<StudywordSchema>(availableAnswersProxy);
-
-		availableAnswers = availableAnswersProxy;
 	}
 
 	function handleStartButton() {
@@ -75,13 +69,13 @@
 			return;
 		}
 
-		generateNewSequence();
+		regenIV();
 		hasStarted = true;
 	}
 
-	function handleAnswerButtonClick(answer: string) {
-		if (selectedAnswer!.translations === answer) {
-			generateNewSequence();
+	function handleAnswerButtonClick(answer: StudywordSchema) {
+		if (question == answer) {
+			regenIV();
 		}
 	}
 
@@ -89,7 +83,7 @@
 
 	function getStyle(item: StudywordSchema) {
 		if (practiceMode) {
-			if (item.translations === selectedAnswer!.translations) {
+			if (item.translations === question!.translations) {
 				return 'flex flex-1 text-2xl flex-1 rounded-xl bg-green-600 justify-center items-center';
 			} else {
 				return 'flex flex-1 text-2xl flex-1 rounded-xl bg-red-600 justify-center items-center';
@@ -111,7 +105,7 @@
 			return item.kanji;
 		}
 
-		return item.translations;
+		return four4444(item.translations);
 	}
 
 	// adt for Answer Display Type
@@ -126,7 +120,7 @@
 			return item.kanji;
 		}
 
-		return item.translations;
+		return four4444(item.translations);
 	}
 
 	onMount(() => {
@@ -243,18 +237,15 @@
 					<div
 						class="flex flex-1 flex-col items-center justify-center space-y-2 rounded-xl bg-[#D5CEBE]"
 					>
-						<p class="text-4xl font-semibold">{getQuestionDisplayType(selectedAnswer!)}</p>
+						<p class="text-4xl font-semibold">{getQuestionDisplayType(question!)}</p>
 						{#if practiceMode}
-							<p class="text-2xl font-semibold">{selectedAnswer?.furigana}</p>
+							<p class="text-2xl font-semibold">{question?.furigana}</p>
 						{/if}
 					</div>
 				</div>
 				<div class="m-4 grid flex-1 grid-cols-2 gap-4">
-					{#each availableAnswers as item, index (index)}
-						<button
-							onclick={() => handleAnswerButtonClick(item.translations)}
-							class={getStyle(item)}
-						>
+					{#each answers as item, index (index)}
+						<button onclick={() => handleAnswerButtonClick(item)} class={getStyle(item)}>
 							<p class="text-3xl font-semibold">{getAnswerDisplayType(item)}</p>
 						</button>
 					{/each}

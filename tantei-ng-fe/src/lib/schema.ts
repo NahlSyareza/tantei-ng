@@ -10,7 +10,7 @@ export interface StudywordSchema {
 	kanji: string;
 	furigana: string;
 	latin: string;
-	translations: string;
+	translations: string[];
 }
 
 export interface StudysetSchema {
@@ -29,4 +29,16 @@ export interface TrackerSchema {
 	refresh_type: string;
 }
 
-export type Pointer<T> = { value: T }
+// export interface StudywordSchemaNG {
+// 	kanji: string;
+// 	furigana: string;
+// 	latin: string;
+// 	translations: string[];
+// }
+
+// export interface StudysetSchemaNG {
+// 	_id: string;
+// 	owner: string;
+// 	name: string;
+// 	items: StudywordSchemaNG[];
+// }

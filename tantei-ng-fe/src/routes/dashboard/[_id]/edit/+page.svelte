@@ -11,7 +11,7 @@
 	let name: string = $state(data.res!.name);
 
 	function addItem() {
-		items.push({ kanji: '', furigana: '', latin: '', english: '' });
+		items.push({ kanji: '', furigana: '', latin: '', translations: [''] });
 	}
 
 	function removeItem(index: number) {
@@ -42,7 +42,7 @@
 		}
 	}
 
-	const itemRowTableClass = 'p-2';
+	const itemRowTableClass = 'p-2 space-y-2';
 	const itemInputClass = 'w-full flex-1 focus:border-b px-2 outline-none';
 </script>
 
@@ -79,7 +79,31 @@
 								<input placeholder="kanji" class={itemInputClass} bind:value={item.latin} />
 							</td>
 							<td class={itemRowTableClass}>
-								<input placeholder="kanji" class={itemInputClass} bind:value={item.english} />
+								{#each item?.translations, index (index)}
+									<div class="flex items-start space-x-4">
+										<input
+											placeholder="Translation"
+											class={itemInputClass}
+											bind:value={item.translations[index]}
+										/>
+										{#if item.translations.length > 1}
+											<button
+												class="rounded-xl bg-red-500 p-2 text-white"
+												onclick={() => {
+													item.translations.splice(index, 1);
+												}}>Remove Translation</button
+											>
+										{/if}
+									</div>
+								{/each}
+								<button
+									class="rounded-xl bg-yellow-500 p-2 text-white"
+									onclick={() => {
+										item.translations.push('');
+									}}
+								>
+									Add Translation
+								</button>
 							</td>
 							<td class={itemRowTableClass}>
 								<button onclick={() => removeItem(index)} class="rounded-xl bg-red-500 p-2">

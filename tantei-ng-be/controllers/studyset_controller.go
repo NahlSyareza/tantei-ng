@@ -139,8 +139,8 @@ func UpdateStudyset(c *gin.Context) {
 
 	fmt.Print(req.Items)
 
-	filter := bson.D{{"_id", collectionId}}
-	update := bson.D{{"$set", bson.D{{"items", req.Items}}}}
+	filter := bson.M{"_id": collectionId}
+	update := bson.M{"$set": bson.M{"items": req.Items}}
 
 	_, err = collection.UpdateOne(context.TODO(), filter, update)
 

@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types';
 import { api } from '$lib/route';
 import { isAxiosError } from 'axios';
-import type { StudysetSchema } from '$lib/schema';
+import type { StudysetSchemaNG } from '$lib/schema';
 import { redirect } from '@sveltejs/kit';
 
 export const load: PageServerLoad = async ({ params, cookies }) => {
@@ -15,10 +15,10 @@ export const load: PageServerLoad = async ({ params, cookies }) => {
     try {
         interface Res {
             message: string;
-            payload: StudysetSchema;
+            payload: StudysetSchemaNG;
         }
 
-        const res = await api.get<Res>(`/studyset/${_id}`, {
+        const res = await api.get<Res>(`/east_of_all/${_id}`, {
             headers: {
                 Authorization: 'Bearer ' + token
             }

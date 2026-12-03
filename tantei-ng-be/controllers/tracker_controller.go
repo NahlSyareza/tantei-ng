@@ -253,6 +253,7 @@ func RemoveItemTracker(c *gin.Context) {
 	}
 
 	ownerId, err := bson.ObjectIDFromHex(req.OwnerId)
+
 	if err != nil {
 		panic(err)
 	}

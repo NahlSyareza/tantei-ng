@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { regenerateSequence } from '$lib/helper_functions.js';
-	import type { StudywordSchema } from '$lib/schema';
+	import { four4444, regenerateSequence } from '$lib/helper_functions.js';
+	import type { StudywordSchema } from '$lib/schema.js';
 
 	let { data } = $props();
 
@@ -11,21 +11,21 @@
 		furigana: '',
 		latin: '',
 		kanji: '',
-		translations: ''
+		translations: ['']
 	});
 
 	let answers: StudywordSchema[] = $state([]);
 
 	function cliquer() {
-		if (!cloneTrooper.length) {
-			console.log('Reloading, cover me!');
-			cloneTrooper = structuredClone($state.snapshot(bountyHunter));
-		}
+		// if (!cloneTrooper.length) {
+		// 	console.log('Reloading, cover me!');
+		// 	cloneTrooper = structuredClone($state.snapshot(bountyHunter));
+		// }
 
 		answers = [];
 
 		// let proxyAnswers: StudywordSchema[] = [];
-		regenerateSequence(bountyHunter, cloneTrooper, question, answers);
+		regenerateSequence($state.snapshot(bountyHunter), cloneTrooper, question, answers);
 
 		// console.log(proxyAnswers);
 
@@ -39,7 +39,7 @@
 	}
 </script>
 
-<div class="space-y-4">
+<div class="flex-1 space-y-4">
 	<p>{cloneTrooper?.length} / {bountyHunter.length}</p>
 	<p>Question</p>
 	<p>{question.kanji}</p>
@@ -49,7 +49,7 @@
 			class="block"
 			onclick={() => {
 				crossCheck(item);
-			}}>{item.kanji}</button
+			}}>{four4444(item.translations)}</button
 		>
 	{/each}
 	<button class="rounded-xl border p-2" onclick={cliquer}>Next</button>
