@@ -3,8 +3,6 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 
-	let { data } = $props();
-
 	let emailInput: string = $state('');
 	let passwordInput: string = $state('');
 
@@ -26,9 +24,7 @@
 				}
 			);
 
-			if (data.isMobile) {
-				document.cookie = `token=${res.data.token}; Path=/; Max-Age=1800; SameSite=Lax; Secure`;
-			}
+			document.cookie = `token=${res.data.token}; Path=/; Max-Age=1800; SameSite=Lax; Secure`;
 
 			goto(resolve('/dashboard'));
 		} catch (e) {

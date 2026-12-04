@@ -97,7 +97,7 @@
 											class="rounded-xl bg-red-500 p-2 text-white"
 											onclick={() => {
 												item.translations.splice(index, 1);
-											}}>Remove Translation</button
+											}}><DeleteButton height="20" width="20" stroke='white' /></button
 										>
 									{/if}
 								</div>

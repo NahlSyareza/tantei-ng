@@ -9,5 +9,5 @@ export const load: LayoutServerLoad = async ({request}) => {
     
     console.log(dev ? 'dev deployment' : 'prod deployment')
     
-    return {isMobile}
+    return {isMobile, isLoading: false}
 }

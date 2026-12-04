@@ -2,9 +2,21 @@
 	import './layout.css';
 	import logo from '$lib/assets/meitanteisan.svg';
 	import { resolve } from '$app/paths';
-	// import favicon from '$lib/assets/favicon.svg';
+	import { afterNavigate, beforeNavigate } from '$app/navigation';
 
 	let { data, children } = $props();
+
+	let isLoading = $state(false);
+
+	beforeNavigate(() => {
+		// console.log('BefNav');
+		isLoading = true;
+	});
+
+	afterNavigate(() => {
+		// console.log('AfNav');
+		isLoading = false;
+	});
 
 	let showMobileMenu = $state(false);
 
@@ -71,6 +83,10 @@
 				</a>
 			</div>
 		</div>
+	{/if}
+
+	{#if isLoading}
+		<div class="fixed h-screen w-screen bg-gray-500/75"></div>
 	{/if}
 
 	{@render children()}
