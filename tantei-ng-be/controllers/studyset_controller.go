@@ -119,6 +119,7 @@ func CreateStudyset(c *gin.Context) {
 	})
 }
 
+// Change the collectionOid from params to pure plain Req body shit
 func UpdateStudyset(c *gin.Context) {
 	collection := models.StudysetCollection()
 
