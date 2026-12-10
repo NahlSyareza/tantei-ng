@@ -24,5 +24,5 @@ func main() {
 
 	routes.Routes(mux)
 
-	http.ListenAndServe("127.0.0.1:28080", middlewares.CorsMiddleware(mux))
+	http.ListenAndServe(":28080", middlewares.CorsMiddleware(mux))
 }
