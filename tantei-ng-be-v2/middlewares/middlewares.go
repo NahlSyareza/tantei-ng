@@ -4,6 +4,7 @@ import (
 	"context"
 	"log"
 	"net/http"
+	"slices"
 	"strings"
 	"tantei-ng-be-v2/authentication"
 	"tantei-ng-be-v2/controllers"
@@ -51,13 +52,19 @@ func AuthenticationMiddleware(next http.Handler) http.Handler {
 
 func CorsMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Access-Control-Allow-Origin", "http://127.0.0.1:5173,https://tantei-ng-fe.vercel.app")
+		origin := r.Header.Get("Origin")
+		allowedOrigins := []string{"http://127.0.0.1:5173", "https://tantei-ng-fe.vercel.app"}
+
+		if slices.Contains(allowedOrigins, origin) {
+			w.Header().Set("Access-Control-Allow-Origin", origin)
+		}
+
 		w.Header().Set("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE,OPTIONS")
 		w.Header().Set("Access-Control-Allow-Headers", "Content-Type,Authorization")
 		w.Header().Set("Access-Control-Allow-Credentials", "true")
 
 		// log.Println("What's the difference between me and you?")
-		
+
 		if r.Method == http.MethodOptions {
 			w.WriteHeader(http.StatusNoContent)
 			return
