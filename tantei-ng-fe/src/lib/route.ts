@@ -8,6 +8,6 @@ import { dev } from '$app/environment';
 
 export const api = axios.create({
 	// baseURL: 'http://127.0.0.1:28080',
-	baseURL: dev ? 'http://localhost:28080' : 'https://tantei-ng-be.vercel.app',
+	baseURL: dev ? 'http://127.0.0.1:28080' : 'https://tantei-ng-be.vercel.app',
 	withCredentials: true
 });

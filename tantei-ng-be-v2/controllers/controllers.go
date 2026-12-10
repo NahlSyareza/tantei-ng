@@ -31,7 +31,35 @@ func duval(structure any) []byte {
 	return bytes
 }
 
-func Register(w http.ResponseWriter, r *http.Request) {
+func camino(rBody io.ReadCloser, structurePointer any) error {
+	body, err := io.ReadAll(rBody)
+
+	if err != nil {
+		return err
+	}
+
+	err = json.Unmarshal(body, structurePointer)
+
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func deSanta(hexOid string, oidRet *bson.ObjectID) error {
+	o, err := bson.ObjectIDFromHex(hexOid)
+
+	if err != nil {
+		panic(err)
+	}
+
+	*oidRet = o
+
+	return nil
+}
+
+func AccountRegister(w http.ResponseWriter, r *http.Request) {
 	w.Header().Add("Content-Type", "application/json")
 
 	type Res struct {
@@ -70,7 +98,7 @@ func Register(w http.ResponseWriter, r *http.Request) {
 	}))
 }
 
-func Login(w http.ResponseWriter, r *http.Request) {
+func AccountLogin(w http.ResponseWriter, r *http.Request) {
 	w.Header().Add("Content-Type", "application/json")
 
 	type Req struct {
@@ -161,12 +189,12 @@ func Login(w http.ResponseWriter, r *http.Request) {
 
 	cookie := http.Cookie{
 		Name:     "token",
-		Value:    "Bearer " + s,
+		Value:    s,
 		Path:     "/",
 		MaxAge:   3600,
 		HttpOnly: true,
 		Secure:   false,
-		SameSite: http.SameSiteNoneMode,
+		SameSite: http.SameSiteLaxMode,
 	}
 
 	http.SetCookie(w, &cookie)
@@ -544,4 +572,207 @@ func CreateTracker(w http.ResponseWriter, r *http.Request) {
 	w.Write(duval(Res{
 		Message: "Created new tracker for " + claims["name"].(string),
 	}))
+}
+
+func UpdateTracker(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+
+	claims := r.Context().Value("claims").(jwt.MapClaims)
+
+	type Req struct {
+		TrackedSets []bson.ObjectID `json:"tracked_sets"`
+	}
+
+	type Res struct {
+		Message string `json:"message"`
+	}
+
+	var req Req
+
+	err := camino(r.Body, &req)
+
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write(duval(Res{
+			Message: InternalServerErrorMessage,
+		}))
+		panic(err)
+	}
+
+	col := db.Collection("trackers")
+
+	var ownerOid bson.ObjectID
+
+	deSanta(claims["sub"].(string), &ownerOid)
+
+	filter := bson.M{"owner": ownerOid}
+	update := bson.M{"$set": bson.M{"tracked_sets": req.TrackedSets}}
+
+	_, err = col.UpdateOne(context.TODO(), filter, update)
+
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write(duval(Res{
+			Message: InternalServerErrorMessage,
+		}))
+		panic(err)
+	}
+
+	w.WriteHeader(http.StatusOK)
+	w.Write(duval(Res{
+		Message: "Updated tracker for " + claims["name"].(string),
+	}))
+}
+
+func RemoveTrackerItem(w http.ResponseWriter, r *http.Request) {
+	w.Header().Add("Content-Type", "application/json")
+
+	claims := r.Context().Value("claims").(jwt.MapClaims)
+
+	type Req struct {
+		SetId bson.ObjectID `json:"set_id"`
+	}
+
+	type Res struct {
+		Message string `json:"message"`
+	}
+
+	var req Req
+
+	err := camino(r.Body, &req)
+
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write(duval(Res{
+			Message: InternalServerErrorMessage,
+		}))
+		panic(err)
+	}
+
+	col := db.Collection("trackers")
+
+	var ownerOid bson.ObjectID
+
+	deSanta(claims["sub"].(string), &ownerOid)
+
+	filter := bson.M{"owner": ownerOid}
+	update := bson.M{"$pull": bson.M{"remaining_sets": req.SetId}}
+	_, err = col.UpdateOne(context.TODO(), filter, update)
+
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write(duval(Res{
+			Message: InternalServerErrorMessage,
+		}))
+		panic(err)
+	}
+
+	w.WriteHeader(http.StatusOK)
+	w.Write(duval(Res{
+		Message: "Set " + req.SetId.Hex() + " cleared!",
+	}))
+}
+
+func ResetTracker(w http.ResponseWriter, r *http.Request) {
+	w.Header().Add("Content-Type", "application/json")
+
+	claims := r.Context().Value("claims").(jwt.MapClaims)
+
+	type Res struct {
+		Message string `json:"message"`
+	}
+
+	col := db.Collection("trackers")
+
+	var ownerOid bson.ObjectID
+
+	err := deSanta(claims["sub"].(string), &ownerOid)
+
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write(duval(Res{
+			Message: InternalServerErrorMessage,
+		}))
+		panic(err)
+	}
+
+	filter := bson.M{"owner": ownerOid}
+
+	var doc models.TrackerSchema
+
+	err = col.FindOne(context.TODO(), filter).Decode(&doc)
+
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write(duval(Res{
+			Message: InternalServerErrorMessage,
+		}))
+		panic(err)
+	}
+
+	err = deSanta(claims["sub"].(string), &ownerOid)
+
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write(duval(Res{
+			Message: InternalServerErrorMessage,
+		}))
+		panic(err)
+	}
+
+	update := bson.M{"$set": bson.M{"remaining_sets": doc.TrackedSets}}
+
+	_, err = col.UpdateOne(context.TODO(), filter, update)
+
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write(duval(Res{
+			Message: InternalServerErrorMessage,
+		}))
+		panic(err)
+	}
+
+	w.WriteHeader(http.StatusOK)
+	w.Write(duval(Res{
+		Message: "Reset tracker for " + claims["name"].(string),
+	}))
+}
+
+func GetTracker(w http.ResponseWriter, r *http.Request) {
+	w.Header().Add("Content-Type", "application/json")
+
+	claims := r.Context().Value("claims").(jwt.MapClaims)
+
+	type Res struct {
+		Message string                `json:"message"`
+		Payload *models.TrackerSchema `json:"payload"`
+	}
+
+	var ownerOid bson.ObjectID
+
+	err := deSanta(claims["sub"].(string), &ownerOid)
+
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write(duval(Res{
+			Message: InternalServerErrorMessage,
+			Payload: nil,
+		}))
+		panic(err)
+	}
+
+	col := db.Collection("trackers")
+
+	filter := bson.M{"owner": ownerOid}
+
+	var doc models.TrackerSchema
+
+	err = col.FindOne(context.TODO(), filter).Decode(&doc)
+
+	w.WriteHeader(http.StatusOK)
+	w.Write(duval(Res{
+		Message: "Retrieved tracker for " + claims["name"].(string),
+		Payload: new(doc),
+	}))
+
 }
