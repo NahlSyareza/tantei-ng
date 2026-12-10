@@ -32,7 +32,7 @@
 	<meta name="viewport" content="width=720" />
 {/if}
 <meta />
-<main class="relative flex min-h-screen w-full flex-col bg-[#FFFFEF] font-noto-sans">
+<main class="relative flex min-h-screen w-full flex-col bg-[#FFFFEF] font-noto-sans-jp">
 	{#if data.isMobile}
 		{#if showMobileMenu}
 			<div class="fixed h-full w-screen flex-2 bg-gray-400/50" onclick={mobileMenuToggle}></div>

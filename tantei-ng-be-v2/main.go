@@ -33,5 +33,11 @@ func main() {
 
 	routes.Routes(mux)
 
-	http.ListenAndServe(":" + os.Getenv("PORT"), middlewares.CorsMiddleware(mux))
+	bind := ""
+
+	if os.Getenv("DEV") == "dev" {
+		bind = "127.0.0.1"
+	}
+
+	http.ListenAndServe(bind+":"+os.Getenv("PORT"), middlewares.CorsMiddleware(mux))
 }

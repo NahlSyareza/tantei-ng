@@ -48,6 +48,12 @@
 </script>
 
 <div class="flex flex-1 flex-col p-3">
+	<div class="space-y-2 p-2">
+		<p class="text-2xl font-semibold">Batch add</p>
+		<a href={resolve(`/dashboard/create/studyset/batch`)} class="text-blue-500 underline"
+			>Click here</a
+		>
+	</div>
 	<div class="mb-2 space-y-2 p-2">
 		<p class="text-2xl font-semibold">Set Name</p>
 		<input
@@ -97,7 +103,7 @@
 											class="rounded-xl bg-red-500 p-2 text-white"
 											onclick={() => {
 												item.translations.splice(index, 1);
-											}}><DeleteButton height="20" width="20" stroke='white' /></button
+											}}><DeleteButton height="20" width="20" stroke="white" /></button
 										>
 									{/if}
 								</div>
