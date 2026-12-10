@@ -1,14 +1,23 @@
 package main
 
 import (
+	"log"
 	"net/http"
+	"os"
 	"tantei-ng-be-v2/authentication"
 	"tantei-ng-be-v2/db"
 	"tantei-ng-be-v2/middlewares"
 	"tantei-ng-be-v2/routes"
+
+	"github.com/joho/godotenv"
 )
 
 func main() {
+	err := godotenv.Load()
+	if err != nil {
+		log.Println("Godotenv failed to load!")
+	}
+
 	db.DB()
 	authentication.TwoPair()
 
@@ -24,5 +33,5 @@ func main() {
 
 	routes.Routes(mux)
 
-	http.ListenAndServe(":28080", middlewares.CorsMiddleware(mux))
+	http.ListenAndServe(":" + os.Getenv("PORT"), middlewares.CorsMiddleware(mux))
 }
