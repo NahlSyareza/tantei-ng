@@ -189,14 +189,11 @@ func AccountLogin(w http.ResponseWriter, r *http.Request) {
 	s, err := token.SignedString(authentication.PriKey)
 
 	var goSecure bool
-	var sameSite int
 
 	if os.Getenv("DEV") == "dev" {
 		goSecure = false
-		sameSite = int(http.SameSiteLaxMode)
 	} else {
 		goSecure = true
-		sameSite = int(http.SameSiteNoneMode)
 	}
 
 	cookie := http.Cookie{
@@ -206,7 +203,7 @@ func AccountLogin(w http.ResponseWriter, r *http.Request) {
 		MaxAge:   3600,
 		HttpOnly: true,
 		Secure:   goSecure,
-		SameSite: http.SameSite(sameSite),
+		SameSite: http.SameSiteLaxMode,
 	}
 
 	http.SetCookie(w, &cookie)

@@ -18,7 +18,7 @@
 		try {
 			interface Res {
 				message: string;
-				token: string;
+				payload: string;
 			}
 
 			const res = await api.post<Res>(
@@ -32,7 +32,7 @@
 				}
 			);
 
-			document.cookie = `token=${res.data.token}; Path=/; Max-Age=1800; SameSite=Lax; Secure`;
+			document.cookie = `token=${res.data.payload}; Path=/; Max-Age=1800; SameSite=Lax; Secure`;
 
 			goto(resolve('/dashboard'));
 		} catch (e) {
