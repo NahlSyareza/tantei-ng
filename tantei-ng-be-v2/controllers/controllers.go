@@ -6,6 +6,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"os"
 	"tantei-ng-be-v2/authentication"
 	"tantei-ng-be-v2/db"
 	"tantei-ng-be-v2/models"
@@ -187,14 +188,25 @@ func AccountLogin(w http.ResponseWriter, r *http.Request) {
 
 	s, err := token.SignedString(authentication.PriKey)
 
+	var goSecure bool
+	var sameSite int
+
+	if os.Getenv("DEV") == "dev" {
+		goSecure = false
+		sameSite = int(http.SameSiteLaxMode)
+	} else {
+		goSecure = true
+		sameSite = int(http.SameSiteNoneMode)
+	}
+
 	cookie := http.Cookie{
 		Name:     "token",
 		Value:    s,
 		Path:     "/",
 		MaxAge:   3600,
 		HttpOnly: true,
-		Secure:   false,
-		SameSite: http.SameSiteLaxMode,
+		Secure:   goSecure,
+		SameSite: http.SameSite(sameSite),
 	}
 
 	http.SetCookie(w, &cookie)
