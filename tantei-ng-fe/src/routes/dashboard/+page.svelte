@@ -99,7 +99,7 @@
 		{#each data.payload.studyset_arr as item, index (index)}
 			<a
 				href={resolve(`/dashboard/${item._id}`)}
-				class="flex h-50 w-50 items-center justify-center rounded-xl bg-[#D5CEBE]"
+				class="flex h-50 w-50 items-center justify-center rounded-xl bg-[#D5CEBE] p-2"
 			>
 				<p
 					title={checkUntracked(item._id)
@@ -107,7 +107,7 @@
 						: checkDone(item._id)
 							? 'You have done this set today!'
 							: 'You have not done this set today!'}
-					class="rounded-xl p-2 text-center text-2xl font-semibold"
+					class="rounded-xl p-2 text-center text-2xl font-semibold text-wrap break-after-all"
 					class:text-green-800={checkDone(item._id)}
 					class:bg-green-200={checkDone(item._id)}
 					class:text-yellow-800={checkNotDone(item._id)}

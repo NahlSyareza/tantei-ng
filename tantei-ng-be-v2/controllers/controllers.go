@@ -169,6 +169,45 @@ func AccountLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	_, _, kyou := time.Now().Date()
+	_, _, docDate := doc.LastLogin.Date()
+
+	if docDate < kyou {
+		col = db.Collection("trackers")
+
+		filter = bson.M{"owner": doc.Id}
+
+		update := []bson.M{{"$set": bson.M{"remaining_sets": "$tracked_sets"}}}
+
+		_, err := col.UpdateOne(context.TODO(), filter, update)
+
+		if err != nil {
+			w.WriteHeader(http.StatusInternalServerError)
+			w.Write(duval(Res{
+				Message: InternalServerErrorMessage,
+				Payload: nil,
+			}))
+			return
+		}
+	}
+
+	col = db.Collection("accounts")
+
+	filter = bson.M{"email": req.Email}
+
+	update := bson.M{"$set": bson.M{"last_login": time.Now()}}
+
+	_, err = col.UpdateOne(context.TODO(), filter, update)
+
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write(duval(Res{
+			Message: InternalServerErrorMessage,
+			Payload: nil,
+		}))
+		return
+	}
+
 	type CustomClaims struct {
 		Name string `json:"name"`
 		jwt.RegisteredClaims

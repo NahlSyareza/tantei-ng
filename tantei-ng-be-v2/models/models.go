@@ -34,10 +34,11 @@ type StudysetSchema struct {
 }
 
 type AccountSchema struct {
-	Id       bson.ObjectID `bson:"_id,omitempty" json:"_id,omitempty"`
-	Name     string        `bson:"name" json:"name"`
-	Email    string        `bson:"email" json:"email"`
-	Password string        `bson:"password" json:"password"`
+	Id        bson.ObjectID `bson:"_id,omitempty" json:"_id,omitempty"`
+	Name      string        `bson:"name" json:"name"`
+	Email     string        `bson:"email" json:"email"`
+	Password  string        `bson:"password" json:"password"`
+	LastLogin *time.Time    `bson:"last_login,omitempty" json:"last_login,omitempty"`
 }
 
 type TrackerSchema struct {

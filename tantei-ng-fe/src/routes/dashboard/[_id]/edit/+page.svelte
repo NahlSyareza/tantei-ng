@@ -21,8 +21,9 @@
 	async function updateStudyset() {
 		try {
 			const res = await api.put(
-				`/studyset/${data._id}`,
+				`/studyset`,
 				{
+					_id: data._id,
 					name: name,
 					items: items
 				},
@@ -118,9 +119,9 @@
 	</div>
 
 	<div class="flex flex-col items-start space-y-2 p-2">
-		<button class="rounded-xl bg-yellow-500 p-2 text-white" onclick={addItem}>Add Item</button>
-		<button class="rounded-xl bg-green-500 p-2 text-white" onclick={updateStudyset}
-			>Update Studyset</button
-		>
+		<button class="rounded-xl bg-yellow-500 p-2 text-white" onclick={addItem}> Add Item </button>
+		<button class="rounded-xl bg-green-500 p-2 text-white" onclick={updateStudyset}>
+			Update Studyset
+		</button>
 	</div>
 </div>

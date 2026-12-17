@@ -10,6 +10,8 @@
 	import EditButton from '$lib/assets/EditButton.svelte';
 	import HardcoreButton from '$lib/assets/HardcoreButton.svelte';
 	import { onMount } from 'svelte';
+	import InformationButton from '$lib/assets/InformationButton.svelte';
+	import { infoBoxContent, infoBoxShow } from '$lib/crossover.js';
 
 	let { data } = $props();
 	let question = $state<StudywordSchema>({
@@ -177,6 +179,19 @@
 						>
 							<HardcoreButton width="35" height="35" stroke="white" />
 						</a>
+
+						<div
+							role="region"
+							onmouseenter={() => {
+								$infoBoxShow = true;
+								$infoBoxContent = "Click on the kanji character to see it's definition";
+							}}
+							onmouseleave={() => {
+								$infoBoxShow = false;
+							}}
+						>
+							<InformationButton width="30" height="30" />
+						</div>
 					</div>
 				</div>
 
@@ -185,8 +200,14 @@
 						<div
 							class="flex h-50 w-50 flex-col items-center justify-center rounded-xl bg-[#D5CEBE]"
 						>
-							<p class="text-2xl font-semibold">{item.kanji}</p>
-							<p class="text-center text-xl font-semibold">({item.translations})</p>
+							<a
+								href={`https://jisho.org/search/${item.kanji}`}
+								class="text-2xl font-semibold underline hover:text-blue-600"
+								target="_blank"
+							>
+								{item.kanji}
+							</a>
+							<p class="text-center text-xl font-semibold">({item.translations.join(', ')})</p>
 						</div>
 					{/each}
 				</div>
@@ -205,7 +226,7 @@
 				>
 					<option value="kanji"> Kanji </option>
 					<option value="furigana"> Furigana </option>
-					<option value="translations"> English </option>
+					<option value="translations"> Translation </option>
 				</select>
 				<select
 					class="rounded-xl bg-[#8a2e32] p-2 text-white focus:outline-none"
@@ -216,7 +237,7 @@
 				>
 					<option value="kanji"> Kanji </option>
 					<option value="furigana"> Furigana </option>
-					<option value="translations"> English </option>
+					<option value="translations"> Translation </option>
 				</select>
 				<div class="flex justify-start">
 					<button

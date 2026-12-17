@@ -4,6 +4,8 @@
 	import type { StudywordSchema } from '$lib/schema.js';
 	import DeleteButton from '$lib/assets/DeleteButton.svelte';
 	import { resolve } from '$app/paths';
+	import ShowPassword from '$lib/assets/ShowPassword.svelte';
+	import HidePassword from '$lib/assets/HidePassword.svelte';
 
 	let { data } = $props();
 
@@ -43,16 +45,56 @@
 		}
 	}
 
+	async function handleFileChange(e: Event) {
+		const input = e.currentTarget as HTMLInputElement;
+		const file = input.files?.[0];
+
+		if (!file) {
+			return;
+		}
+
+		studysetName = file.name;
+		let objectString = await file.text();
+
+		studysetItems = JSON.parse(objectString) as StudywordSchema[];
+
+		input.value = '';
+	}
+
 	const itemRowTableClass = 'p-2 space-y-2';
 	const itemInputClass = 'w-full flex-1 focus:border-b px-2 outline-none';
+
+	let showBatchAddOptions = $state(false);
 </script>
 
 <div class="flex flex-1 flex-col p-3">
 	<div class="space-y-2 p-2">
-		<p class="text-2xl font-semibold">Batch add</p>
-		<a href={resolve(`/dashboard/create/studyset/batch`)} class="text-blue-500 underline"
-			>Click here</a
-		>
+		<div class="flex items-center space-x-2">
+			<p class="text-2xl font-semibold">Batch add</p>
+			<label>
+				<input class="sr-only" type="checkbox" bind:checked={showBatchAddOptions} />
+				{#if showBatchAddOptions}
+					<ShowPassword height="20" width="20" />
+				{:else}
+					<HidePassword height="20" width="20" />
+				{/if}
+			</label>
+		</div>
+
+		<a href={resolve(`/dashboard/create/studyset/batch`)} class="text-blue-500 underline">
+			Click here
+		</a>
+
+		{#if showBatchAddOptions}
+			<div class="rounded-xl bg-[#D5CEBE] p-2">
+				<input
+					type="file"
+					accept=".txt,.json"
+					onchange={handleFileChange}
+					class="rounded-xl bg-[#8a2e32] p-2 text-white"
+				/>
+			</div>
+		{/if}
 	</div>
 	<div class="mb-2 space-y-2 p-2">
 		<p class="text-2xl font-semibold">Set Name</p>

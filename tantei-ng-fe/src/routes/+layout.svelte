@@ -3,6 +3,7 @@
 	import logo from '$lib/assets/meitanteisan.svg';
 	import { resolve } from '$app/paths';
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
+	import InfoBox from '$lib/components/InfoBox.svelte';
 
 	let { data, children } = $props();
 
@@ -31,6 +32,7 @@
 {#if data.isMobile}
 	<meta name="viewport" content="width=720" />
 {/if}
+
 <meta />
 <main class="relative flex min-h-screen w-full flex-col bg-[#FFFFEF] font-noto-sans-jp">
 	{#if data.isMobile}
@@ -44,6 +46,7 @@
 					{meitanteisan}
 				</a>
 				<a href={resolve('/dashboard')} class="text-2xl font-semibold">Dashboard</a>
+				<a href={resolve('/register')} class="text-2xl font-semibold">Register</a>
 				<a href={resolve('/login')} class="text-2xl font-semibold">Login</a>
 			</button>
 		{/if}
@@ -88,6 +91,8 @@
 	{#if isLoading}
 		<div class="fixed h-screen w-screen bg-gray-500/75"></div>
 	{/if}
+
+	<InfoBox />
 
 	{@render children()}
 
